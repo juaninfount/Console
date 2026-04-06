@@ -8,6 +8,8 @@ using Crypto;
 using System;
 using netx;
 using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 
 namespace ConsoleApp1
 {
@@ -70,7 +72,7 @@ namespace ConsoleApp1
         
         #endregion 
  
-        #region  "Net5.0"
+        #region  "Netx"
         
         public static void TestRecord()
         {
@@ -82,7 +84,7 @@ namespace ConsoleApp1
         public static void TestDelegates()
         {
             // llamadas o delegados
-            var customdelegate = new Delegates.ResultToString<double, double>(Delegates.Task2);
+            var customdelegate = new Delegates.ResultToString<double, double>(Delegates.TaskAdd2);
             var customdelegate2 = new Delegates.ResultToString<string, string>(Delegates.Task4);
             ///  uso de sobrecarga de funciones: TaskMultiplication
             var customdelegate3 = new Delegates.Multiplicator<long, long>(Delegates.TaskMultiplication);
@@ -101,9 +103,9 @@ namespace ConsoleApp1
             result = customdelegate2("AC", "BD");
             Console.WriteLine("Resultado de concatenación (4): " + result);
 
-            Console.WriteLine($"Resultado de operacion adición (1): {Delegates.Task1(12, 23)}");
-            Console.WriteLine($"Resultado de operación adición (2): {Delegates.Task2(12.0, 23.4)}");
-            Console.WriteLine($"Resultado de operación adición (3): {Delegates.Task3(134545698281232, 2837828732249841)}");
+            Console.WriteLine($"Resultado de operacion adición (1): {Delegates.TaskAdd1(12, 23)}");
+            Console.WriteLine($"Resultado de operación adición (2): {Delegates.TaskAdd2(12.0, 23.4)}");
+            Console.WriteLine($"Resultado de operación adición (3): {Delegates.TaskAdd3(134545698281232, 2837828732249841)}");
             Console.WriteLine($"Resultado de concatenación     (4): {Delegates.Task4("AC", "BD")}");
 
             // llamada a sobrecarga de metodos 
@@ -121,6 +123,12 @@ namespace ConsoleApp1
             MultiDelegates.TestMultiDelegates();
             
         }
+
+        public static async Task TestDelegate2()
+        {             
+            await AsyncDelegateExample.Main();
+        }
+
 
         #endregion
 
@@ -184,7 +192,7 @@ namespace ConsoleApp1
 
         #endregion
 
-        #region  "Net6.0"
+        #region  "NetX.0"
 
         public static void TestRecord2()
         {

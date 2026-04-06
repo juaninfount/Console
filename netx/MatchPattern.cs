@@ -98,6 +98,8 @@ namespace netx
             Console.WriteLine($"{nameof(threeNumbers)}: {CheckSwitch(threeNumbers)}");
             Console.WriteLine($"{nameof(sixNumbers)}: {CheckSwitch(sixNumbers)}");
 
+            //Console.WriteLine("{}  ");
+
         }
 
         static string CheckSwitch(int[] values) => values switch

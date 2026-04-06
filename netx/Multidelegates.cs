@@ -7,6 +7,8 @@ namespace netx
 
     public class MultiDelegates
     {
+        /* 
+        */
         public static void TestMultiDelegates()
         {
             MultiDelegate multiDelegate = new MultiDelegate(Task1);

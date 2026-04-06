@@ -2,7 +2,13 @@ using System;
 
 namespace netx
 {
-    public static class OverloadingOperations
+    /*
+        * En este ejemplo se muestra la sobrecarga de métodos, es decir, la capacidad de definir múltiples métodos 
+        con el mismo nombre (firma) pero con diferentes parámetros. 
+        * En este caso, se han definido tres métodos Add que aceptan diferentes tipos de datos (double, int y long) y realizan la suma correspondiente. 
+        * Además, se ha definido un método Concat para concatenar dos cadenas de texto.
+    */
+    public static class Overloading
     {        
         public static string Add(double x, double y)
         {

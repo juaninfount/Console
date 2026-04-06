@@ -1,10 +1,12 @@
 ﻿
+using System.Threading.Tasks;
+
 namespace ConsoleApp1
 {
     class Program
     {
 
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
             //Algorithms.KeyPair.TestCase2();
             
@@ -27,8 +29,8 @@ namespace ConsoleApp1
             //ConsoleApp1.TestClass.DSA();
 
             // DELEGADOS
-            ConsoleApp1.TestClass.TestDelegates();                        
-            //ConsoleApp1.TestClass.TestDelegates2();
+            //ConsoleApp1.TestClass.TestDelegates();                                            
+           await ConsoleApp1.TestClass.TestDelegate2();
 
             // Linq
             //ConsoleApp1.TestClass.TestLinqSamples();
