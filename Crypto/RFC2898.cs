@@ -30,8 +30,7 @@ namespace Crypto
             {
                 string pwd1 = args[0];
                 // Create a byte array to hold the random value.
-                byte[] salt1 = new byte[8];
-                //using (RNGCryptoServiceProvider rngCsp = new RNGCryptoServiceProvider())
+                byte[] salt1 = new byte[8];                
                 using (var rngCsp = RandomNumberGenerator.Create())
                 {
                     // Fill the array with a random value.
@@ -49,15 +48,18 @@ namespace Crypto
                 int myIterations = 1000;
                 try
                 {
-                    Rfc2898DeriveBytes k1 = new Rfc2898DeriveBytes(pwd1, salt1, myIterations);
-                    Rfc2898DeriveBytes k2 = new Rfc2898DeriveBytes(pwd1, salt1);
+                    //Rfc2898DeriveBytes k1 = new Rfc2898DeriveBytes(pwd1, salt1, myIterations);
+                    //Rfc2898DeriveBytes k2 = new Rfc2898DeriveBytes(pwd1, salt1);
+                    byte[] k1 = Rfc2898DeriveBytes.Pbkdf2(pwd1, salt1, myIterations, HashAlgorithmName.SHA256, 64);
+                    byte[] k2 = Rfc2898DeriveBytes.Pbkdf2(pwd1, salt1, myIterations, HashAlgorithmName.SHA256, 64);
+
                     // Encrypt the data.
                     Aes encAlg = Aes.Create();
-                    encAlg.Key = k1.GetBytes(16);                    
+                    encAlg.Key = k1;            
                     Console.WriteLine($" Llave 1 hasheada: {Convert.ToBase64String(encAlg.Key)}");
 
-                    MemoryStream encryptionStream = new MemoryStream();
-                    CryptoStream encrypt = new CryptoStream(encryptionStream,
+                    MemoryStream encryptionStream = new();
+                    CryptoStream encrypt = new(encryptionStream,
                                             encAlg.CreateEncryptor(),
                                             CryptoStreamMode.Write);
                     byte[] utfD1 = new System.Text.UTF8Encoding(false).GetBytes(data1);
@@ -66,15 +68,15 @@ namespace Crypto
                     encrypt.FlushFinalBlock();
                     encrypt.Close();
                     byte[] edata1 = encryptionStream.ToArray();
-                    k1.Reset();
+                    //k1.Reset();
 
                     // Try to decrypt, thus showing it can be round-tripped.
                     Aes decAlg = Aes.Create();
-                    decAlg.Key = k2.GetBytes(16);
+                    decAlg.Key = k2;
                     Console.WriteLine($" Llave 1 encontrada: {Convert.ToBase64String(decAlg.Key) }");
                                       
                     decAlg.IV = encAlg.IV;
-                    MemoryStream decryptionStreamBacking = new MemoryStream();
+                    MemoryStream decryptionStreamBacking = new();
                     CryptoStream decrypt = new CryptoStream(decryptionStreamBacking,
                                                             decAlg.CreateDecryptor(),
                                                             CryptoStreamMode.Write);
@@ -82,7 +84,7 @@ namespace Crypto
                     decrypt.Flush();
                     decrypt.Close();
 
-                    k2.Reset();
+                    //2.Reset();
                     string data2 = new System.Text.UTF8Encoding(false).GetString(decryptionStreamBacking.ToArray());
 
                     if (!data1.Equals(data2))
@@ -91,9 +93,7 @@ namespace Crypto
                     }
                     else
                     {
-                        Console.WriteLine("The two values are equal.");
-                        Console.WriteLine("k1 iterations: {0}", k1.IterationCount);
-                        Console.WriteLine("k2 iterations: {0}", k2.IterationCount);
+                        Console.WriteLine("The two values are equal.");                   
                         result = 0;
                     }
                 }

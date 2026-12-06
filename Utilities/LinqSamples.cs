@@ -85,7 +85,7 @@ namespace Utilities
         ///
         /// JOIN OPERATIONS BETWEEN TWO COLLECTIONS
         ///
-        public void joinOperations()
+        public void JoinOperations()
         {
             var beers = new List<(int IdBrand, string Name)>
             {
@@ -123,18 +123,19 @@ namespace Utilities
             }
         }
         
-        // MULTIPLE ORDERING CRITERIA 
-        public void multipleOrderingCriteria()
+        /// <summary>
+        /// MULTIPLE ORDERING CRITERIA
+        /// </summary>
+        public void MultipleOrderingCriteria()
         {            
             CourseChoice[] choices =
-            {
-            new CourseChoice { StudentId = 1, Category = "MAT", Number = 101 },
-            new CourseChoice { StudentId = 1, Category = "MAT", Number = 102 },
-            new CourseChoice { StudentId = 1, Category = "MAT", Number = 207 },
-            new CourseChoice { StudentId = 2, Category = "MAT", Number = 101 },
-            new CourseChoice { StudentId = 2, Category = "BIO", Number = 201 },
-            };
-
+            [
+            new() { StudentId = 1, Category = "MAT", Number = 101 },
+            new() { StudentId = 1, Category = "MAT", Number = 102 },
+            new() { StudentId = 1, Category = "MAT", Number = 207 },
+            new() { StudentId = 2, Category = "MAT", Number = 101 },
+            new() { StudentId = 2, Category = "BIO", Number = 201 },
+            ];
             
             var result = from course in LinqSamples.Catalog
                     orderby course.PublicationDate ascending, course.Duration descending
@@ -147,18 +148,21 @@ namespace Utilities
             
         }
 
-        public void groupByCriteria(){
-            var result = (from course in Catalog
+        /// <summary>
+        /// Grouping by columns
+        /// </summary>
+        public void GroupByCriteria(){
+            var result = from course in Catalog
                         group course by new { course.Category } into gc 
                         select new 
                         {
                             Category = gc.Key.Category,
                             Courses = gc.ToList()
-                        });
+                        };
 
              foreach(var item in result)
             {
-                string courses = string.Join(", " ,(from c in Catalog where c.Category == item.Category select c.Title));
+                string courses = string.Join(", " ,from c in Catalog where c.Category == item.Category select c.Title);
                 Console.WriteLine($"Category: {item.Category}, Courses: " + courses);
             }
         }

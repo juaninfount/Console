@@ -25,8 +25,9 @@ namespace netx
 
     public static class MatchPattern
     {
-        public static void matchInSwitch()
+        public static void MatchInSwitch()
         {
+            Console.WriteLine("\n>>>Testing Match in Switch");
             int number = RandomNumberGenerator.GetInt32(1, 8);
             Console.WriteLine("My random number is " + number + ".");
 
@@ -65,8 +66,9 @@ namespace netx
                                          $"Not expected direction value: {direction}"),
                 };
 
-        public static void switchExpression()
+        public static void SwitchExpression()
         {
+            Console.WriteLine("\n>>>Testing Switch Expression");
             var direction = Direction.Right;
             Console.WriteLine($"Direction 1 is {direction} view.");
             Console.WriteLine($"Cardinal orientation is {ToOrientation(direction)}.");
@@ -76,8 +78,9 @@ namespace netx
             Console.WriteLine($"Cardinal orientation is {ToOrientation(direction)}.");
         }
 
-        public static void patternMatchingCollections()
+        public static void PatternMatchingCollections()
         {
+            Console.WriteLine("Testing Pattern Matching Collections");
             int[] sequentialNumbers = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
             int[] oneTwoNumbers = new int[] { 1, 2 };
             int[] oneTwoTenNumbers = new int[] { 1, 2, 10 };

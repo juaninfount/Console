@@ -15,14 +15,13 @@ namespace Algorithms
             // N = A.Length;
             int sum = 23;
 
-            Console.WriteLine("Algoritmo KeyPair");
+            Console.WriteLine("Algoritmo KeyPair: Si existen al menos dos numeros en array A, que sumen x");
             Console.WriteLine("Número de casos: {0}", 1);
-            Console.WriteLine("Array: {0}", ArrayList);
+            Console.WriteLine("Array: {0} Suma: {1}", ArrayList, sum);
 
             string result = Solve(A, sum);
             Console.WriteLine();
             Console.WriteLine(result);
-            Console.ReadLine();
         }
 
         public static void TestCase2()
@@ -31,14 +30,13 @@ namespace Algorithms
             string ArrayList = string.Join(",", array);            
             int sum = 23;
 
-            Console.WriteLine("Algoritmo KeyPair");
+            Console.WriteLine("Algoritmo KeyPair: Mostrar todas las combinaciones de dos numeros en un array A, que sumen x");
             Console.WriteLine("Número de casos: {0}", 1);
-            Console.WriteLine("Array: {0}", ArrayList);
+            Console.WriteLine("Array: {0} Suma: {1}", ArrayList, sum);
 
             string results = Solve2(array, sum);
             Console.WriteLine();
             Console.WriteLine(results);
-            Console.ReadLine();
         }
 
         /// <summary>

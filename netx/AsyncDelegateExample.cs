@@ -8,6 +8,9 @@ public class AsyncDelegateExample
 {
     public static async Task Main()
     {
+
+        
+
         // Crear delegados asincronos
         AsyncSampleDelegate counter = new(CountCharactersAsync);
         AsyncSampleDelegate parser  = new(ParseAsync);

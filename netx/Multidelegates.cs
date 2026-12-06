@@ -11,7 +11,7 @@ namespace netx
         */
         public static void TestMultiDelegates()
         {
-            MultiDelegate multiDelegate = new MultiDelegate(Task1);
+            MultiDelegate multiDelegate = new(Task1);
             multiDelegate += Task2;
             multiDelegate += Task3;
             multiDelegate();

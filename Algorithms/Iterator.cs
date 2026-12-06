@@ -9,13 +9,7 @@ namespace Algorithms
     {
         public void TestCase1()
         {
-            /*
-            StringBuilder log = new StringBuilder();
-            GetEnumerable(log);
-            Console.WriteLine(log.ToString())
-            Console.ReadLine();
-            */
-
+           
             var log = new StringBuilder();
             log.AppendLine("before enumeration");
             foreach (var number in GetCustomEnumerable(log))
